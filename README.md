@@ -21,7 +21,6 @@ This is **not** a refutation of RH or GRH, and not a claim of logical inconsiste
 | `03-evidence.md` | Verbatim statements, counts, parameter table, fingerprints |
 | `04-comparison.md` | Two capability profiles: formalization vs audit |
 | `05-faq.md` | Objections and replies |
-| `forum-1200w.md` | 1,200-word forum version |
 | `github-issue.md` | Issue text for the development's repository |
 | `scripts/` | `audit_kit.py` + three self-checks (+ captured outputs) |
 | `evidence/` | The three dossiers behind the three arguments |
