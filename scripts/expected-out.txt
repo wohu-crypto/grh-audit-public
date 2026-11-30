@@ -1,0 +1,22 @@
+{
+  "root": "grh-compact/src",
+  "files": 794,
+  "lines": 112827,
+  "decls": 7057,
+  "closure_files": 793,
+  "closure_decls": 7052,
+  "zero_decls_total": 8,
+  "zero_decls_in_closure": 5,
+  "z_names_present": {
+    "zero_density_quadTwist": true,
+    "exists_entireL_quadTwist_ne_zero": true,
+    "entireL_ne_zero_of_primeError_le": true,
+    "New.grh": true
+  },
+  "z_names_in_closure": {
+    "zero_density_quadTwist": true,
+    "exists_entireL_quadTwist_ne_zero": true,
+    "entireL_ne_zero_of_primeError_le": true,
+    "New.grh": true
+  }
+}

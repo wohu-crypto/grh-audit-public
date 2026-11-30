@@ -1,0 +1,283 @@
+<package>
+
+[1] 输入规模
+    SRC = grh-compact/src
+    .lean 文件数 = 794；总行数 = 112827；声明数 = 10380
+    full name 唯一数 = 10374；base name 唯一且 len>=4 数 = 9601
+
+[2] 名字解析与引用闭包（上界；V1: base>=4，V2: base>=6）
+    起点 = New.grh @ New/Main.lean:174
+    V1 闭包 = 8925 条声明 / 762 个文件（占全部声明 86.0%）
+    V2 闭包 = 8803 条声明 / 753 个文件
+    V2 ⊆ V1 ? True；V1\V2 = 122
+    说明：闭包按'声明文本中出现的项目内名字'传递闭包计算，是上近似；因仓库依赖稠密，它接近整棵源码树，故只作上界，不作承重数。
+
+[3] 承重前提清单（DECISIVE：18 条声明 + 1 个假设槽 hr）
+    列：file:line | 名称 | kind | in_closure | Z_syn(语法零点) | P_syn(位置无关) | dep_zd | 角色
+       file:line                                      name                                       kind     clo Zs Ps zd role
+     1 New/Main.lean:174                              New.grh                                    lemma    Y   Y  -  Y  目标定理：结论为零点不存在
+       陈述: lemma New.grh : DirichletLNonvanishingRightOfHalf
+     2 New/Main.lean:149                              eventually_primeError_le_rpow              lemma    Y   -  Y  -  素数误差上界（塔产出）
+       陈述: lemma eventually_primeError_le_rpow (P : Parameters) {ε : ℝ} (h : 0 < ε / 6 ∧ ε < 1 / 100) : ∀ᶠ x in atTop, primeErro...
+     3 New/Data/DataExist.lean:49                     exists_data                                lemma    Y   -  Y  -  塔数据存在（无条件）
+       陈述: lemma exists_data P {ε : ℝ} (e0 : 0 < ε / 6) (e1 : ε < 1 / 100) : ∀ᶠ x in atTop, ∃ D : Data P, D.x = x ∧ log D.x₁ = x...
+     4 New/Main.lean:121                              star_inequality                            lemma    Y   -  Y  -  塔算术主不等式
+       陈述: lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget
+     5 New/Endgame/PrimeError.lean:69                 isPolar_primeError                         lemma    Y   Y  -  -  定义桥对象 r（零点阶差）
+       陈述: lemma isPolar_primeError (hd : d % 8 = 7) (h : M.Coprime d) : IsPolar (primeError d M ·.exp) fun s ↦ (∑ ξ, (analyticO...
+     6 Lib/Analytic/Landau/PolarLandau.lean:88        IsPolar.landau                             lemma    Y   -  Y  -  解析桥：符号 ⇒ 半平面零点排除
+       陈述: lemma IsPolar.landau {r} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β) (hr : ∀ x, β < x → 0 ≤ (r x).re) (hw : ∀ᶠ v in atTop,...
+     7 Lib/Analytic/Landau/PolarLandau.lean:55        entireL_ne_zero                            lemma    Y   Y  -  -  无条件零自由半平面 re≥1
+       陈述: lemma entireL_ne_zero (hs : 1 ≤ s.re) : entireL χ s ≠ 0
+     8 Lib/Analytic/Landau/PolarLandau.lean:64        tendsto_sub_mul_logDeriv_entireL           lemma    Y   Y  -  -  零点阶 = 0 ⇔ 非零
+       陈述: lemma tendsto_sub_mul_logDeriv_entireL : (analyticOrderNatAt (entireL χ) s = 0 ↔ entireL χ s ≠ 0) ∧ Tendsto (fun z ↦ ...
+     9 Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193 exists_entireL_quadTwist_ne_zero           lemma    Y   Y  -  Y  存在无零点好扭
+       陈述: lemma exists_entireL_quadTwist_ne_zero {β} y {a : ZMod N} (hβ : 1 / 2 < β) (ha : IsUnit a) (H : ∀ d : Primes, d = a →...
+    10 Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147 zero_density_quadTwist                     lemma    Y   Y  -  Y  扭 L 带内零点计数（密度）
+       陈述: lemma zero_density_quadTwist (hη : 0 < η) (y : ℝ) : (fun x : ℕ ↦ (#{d ∈ Ioc 0 x | ∃ _ : Fact d.Prime, d % 8 = 7 ∧ N.C...
+    11 Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:25 three_lines_bound_of_LFunction_eq_zero     lemma    Y   Y  -  -  零点 ⇒ Mellin 值小（三线引理）
+       陈述: lemma three_lines_bound_of_LFunction_eq_zero : ∃ C, ∀ {η T : ℝ} {q} [NeZero q] {χ : DirichletCharacter ℂ q} {s}, 0 < ...
+    12 Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:131 sum_thetaTailIntegral_le                   lemma    Y   -  Y  -  theta 尾积分界（位置无关）
+       陈述: lemma sum_thetaTailIntegral_le (hη : 0 < η) : ∃ C, ∀ T > (0 : ℝ), ∀ X : ℕ, X ≤ T ^ 2 → ∀ c : ℕ → ℂ, (∀ n, ‖c n‖ ≤ 1) ...
+    13 New/Endgame/OneSidedCriterion.lean:28          entireL_ne_zero_of_primeError_le           lemma    Y   Y  -  Y  由素数误差得零自由半平面
+       陈述: lemma entireL_ne_zero_of_primeError_le {M} [NeZero M] {a : ZMod M} {β} (hβ : 1 / 2 < β) (ha : IsUnit a) (h : ∀ d : Pr...
+    14 New/Endgame/PrimeError.lean:41                 lambdaClass_nonneg_and_abs_le              lemma    Y   -  Y  -  von Mangoldt 系数非负
+       陈述: lemma lambdaClass_nonneg_and_abs_le ν : 0 ≤ lambdaClass d M ν ∧ |lambdaClass d M ν| ≤ 2 * ν
+    15 New/Endgame/OneSidedCriterion.lean:73          IsPolar.exists_window_sub_mul_le           lemma    Y   -  Y  -  窗口乘法引理
+       陈述: lemma IsPolar.exists_window_sub_mul_le {E r E' r'} (h : IsPolar E r) (h' : IsPolar E' r') : ∀ᶠ t in atTop, ∀ X ∈ Icc ...
+    16 New/Data/Different.lean:74                     Parameters.coprime_N₁_d                    lemma    Y   -  Y  -  模数互素约束
+       陈述: lemma coprime_N₁_d : (P.N₁ s).Coprime P.d
+    17 Lib/General/NumberTheory/QuadField.lean:31     entireL                                    def      Y   -  Y  -  整 L 函数定义（含 χ=1 的 ite）
+       陈述: def entireL
+    18 Lib/General/NumberTheory/QuadField.lean:26     quadTwist                                  def      Y   -  Y  -  二次扭定义
+       陈述: def quadTwist
+    -- hr                                         假设槽      Y   Y(sem) -  Y  IsPolar.landau 的实轴正性假设槽
+       New/Endgame/OneSidedCriterion.lean:33  (le_total · 1 |>.rec ?_ ?_)；truth condition 见 [3b]
+
+[3b] 语义判定（人工，附理由）：Z_sem 条目（语法正则判不出来的零点位置依赖）
+    - New.grh: 结论就是 L(ρ)≠0（零点不存在）
+    - isPolar_primeError: 结论 IsPolar E r，其中 r 由 analyticOrderNatAt 的差定义——零阶（重数）对象
+    - entireL_ne_zero: 结论 entireL χ s ≠ 0（re≥1）
+    - tendsto_sub_mul_logDeriv_entireL: 陈述含 analyticOrderNatAt=0 ⇔ entireL≠0
+    - exists_entireL_quadTwist_ne_zero: 结论 entireL(quadTwist …)s ≠ 0（带内零点不存在）
+    - zero_density_quadTwist: 结论是关于带内零点个数的 O 估计（被计数对象即 entireL…=0）
+    - three_lines_bound_of_LFunction_eq_zero: 前件 χ.LFunction s = 0
+    - entireL_ne_zero_of_primeError_le: 结论 entireL χ ρ ≠ 0
+    - hr: 语法无零点词；truth condition = ∀x∈(β,1], ∑ξ(ord_ξ(x)−ord_twist,ξ(x)) ≥ 0，即对零点重数的逐点约束（语义上等价于'扭 L 在带内无零点，或至少其重数不超过基 L'）
+    Z_sem 计数 = 9（其中 hr 为假设槽，非声明；其余 8 条与 Z_syn 重合）
+    机械统计：DECISIVE 声明 18 条，Z_syn=8，P_syn=10，语义 Z_sem=9（含 hr）
+
+[4] 直接引用扩展集 S_direct（DECISIVE 声明的直接 lemma/theorem 引用，去掉 DECISIVE 本身）
+    |S_direct| = 43；其中 Z_syn = 0；P_syn = 43
+    - Lib/Analytic/DirichletTheta/MellinTheta.lean:33 mellin_differentiableOn_and_bounded          Z=- pos=Y
+    - Lib/Analytic/DirichletTheta/MellinTheta.lean:52 summable_and_norm_gaussianTheta_le           Z=- pos=-
+    - Lib/Analytic/DirichletTheta/MellinTheta.lean:69 mellin_gaussianTheta                         Z=- pos=-
+    - Lib/Analytic/DirichletTheta/MellinTheta.lean:99 gaussianMellin_differentiableOn_and_bdd      Z=- pos=Y
+    - Lib/Analytic/DirichletTheta/MellinTheta.lean:105 exists_pos_le_norm_gaussianMellin            Z=- pos=-
+    - Lib/Analytic/DirichletTheta/MellinTheta.lean:147 norm_gaussianTheta_char_le                   Z=- pos=-
+    - Lib/Analytic/DirichletTheta/MellinTheta.lean:158 mellin_gaussianTheta_char                    Z=- pos=-
+    - Lib/Analytic/DirichletTheta/MellinTheta.lean:168 thetaTailIntegral_zero_le_two_mul            Z=- pos=Y
+    - Lib/Analytic/Landau/PolarLandau.lean:20        quadTwist_apply                              Z=- pos=-
+    - Lib/Analytic/Landau/PolarLandau.lean:26        quadTwist_ne_one                             Z=- pos=-
+    - Lib/Analytic/Landau/PolarLandau.lean:40        integrableOn_laplace_of_abs_le               Z=- pos=-
+    - Lib/Analytic/Landau/PolarLandau.lean:47        laplace_pow                                  Z=- pos=-
+    - Lib/Analytic/Landau/PolarLandau.lean:52        analyticAt_entireL                           Z=- pos=-
+    - Lib/Analytic/Landau/PolarLandau.lean:58        LSeriesHasSum_mul_vonMangoldt                Z=- pos=-
+    - Lib/Analytic/Landau/PolarLandau.lean:78        summable_taylor_of_removable                 Z=- pos=-
+    - Lib/Analytic/Primes/AuxiliaryPrimes.lean:69    exists_prime_modEq_one_log_mem               Z=- pos=-
+    - Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:19 norm_mul_moebius_le_one                      Z=- pos=-
+    - Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:91 sum_sq_gaussianTheta_jacobiSym_le            Z=- pos=-
+    - Lib/ClassField/HeckeL/HeckeContinuation.lean:49 IsHeckeOfType.ne_one                         Z=- pos=-
+    - Lib/General/NumberTheory/QuadField.lean:22     chiK_eq_legendreSym                          Z=- pos=-
+    - Lib/General/NumberTheory/QuadField.lean:113    QuadField.absNorm_span_eq_mul_star           Z=- pos=-
+    - Lib/General/NumberTheory/QuadFieldSplitting.lean:15 FinPlace.exists_natCast_mem                  Z=- pos=-
+    - Lib/General/NumberTheory/QuadFieldSplitting.lean:86 two_pow_le_of_pow_eq_one                     Z=- pos=-
+    - Lib/General/NumberTheory/QuadFieldSplitting.lean:92 QuadField.q_eq_iff_legendreSym_ne_neg_one    Z=- pos=-
+    - Lib/General/NumberTheory/QuadFieldSplitting.lean:108 QuadField.prime_inert_or_eq_mul              Z=- pos=-
+    - Lib/General/NumberTheory/ZeroSymmetry.lean:14  prod_euler_factor_ne_zero                    Z=- pos=-
+    - Lib/General/NumberTheory/ZeroSymmetry.lean:21  exists_isPrimitive_changeLevel_eq            Z=- pos=-
+    - Lib/PadicHodge/Crystalline/GoodCriterion.lean:45 PolyKillsAt.of_dvd                           Z=- pos=-
+    - New/Data/DataExist.lean:20                     exists_three_term_free                       Z=- pos=Y
+    - New/Data/DataExist.lean:41                     exists_mul_principal                         Z=- pos=-
+    - New/Data/Different.lean:52                     Parameters.lt_d                              Z=- pos=-
+    - New/Data/Different.lean:55                     Parameters.chiK_eq_one_of_dvd                Z=- pos=-
+    - New/Data/Different.lean:174                    Parameters.card_placeClass_eq                Z=- pos=-
+    - New/Data/Different.lean:193                    Parameters.two_pow_dvd_N₁                    Z=- pos=-
+    - New/Data/Different.lean:199                    Parameters.placeClass_placeOfInt             Z=- pos=-
+    - New/Data/Magnitudes.lean:43                    HasLogBound.pos                              Z=- pos=Y
+    - New/Data/Magnitudes.lean:113                   Data.hasLogLower_of_le                       Z=- pos=-
+    - New/Data/Magnitudes.lean:121                   Data.le_of_hasLogBound                       Z=- pos=-
+    - New/Data/WeilDataOfE.lean:137                  Parameters.chiK_eq_one_of_modEq_one          Z=- pos=-
+    - New/Endgame/LongForms.lean:63                  Data.integral_forms_long                     Z=- pos=-
+    - New/Endgame/PrimeError.lean:45                 abs_lambdaSum_exp_le                         Z=- pos=-
+    - New/Endgame/ShortAndEnough.lean:74             Data.abs_mainHeight_add_remainder_le         Z=- pos=-
+    - New/Endgame/ShortAndEnough.lean:86             Data.remainder_eq                            Z=- pos=-
+
+[5] 闭包上界内的计数（不作承重数，仅作对照）
+    闭包 lemma/theorem = 6051；其中 Z_syn = 10；P_syn = 6041；依赖 zero_density 的 = 4
+    闭包 lemma/theorem 中语法含零点断言的 10 条（Z_syn）：
+    - Lib/Analytic/Landau/PolarLandau.lean:55        entireL_ne_zero
+    - Lib/Analytic/Landau/PolarLandau.lean:64        tendsto_sub_mul_logDeriv_entireL
+    - Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:25 three_lines_bound_of_LFunction_eq_zero
+    - Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147 zero_density_quadTwist
+    - Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193 exists_entireL_quadTwist_ne_zero
+    - Lib/Cyclotomic/Voronoi/StickelbergerInteger.lean:43 LFunction_neg_nat_eq_zero_iff
+    - Lib/General/NumberTheory/ZeroSymmetry.lean:27  LFunction_one_sub_eq_zero
+    - New/Endgame/OneSidedCriterion.lean:28          entireL_ne_zero_of_primeError_le
+    - New/Endgame/PrimeError.lean:69                 isPolar_primeError
+    - New/Main.lean:174                              New.grh
+    依赖 zero_density_quadTwist 的全部承重声明（闭包 ∩ lemma/theorem）：
+    - Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147 zero_density_quadTwist
+    - Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193 exists_entireL_quadTwist_ne_zero
+    - New/Endgame/OneSidedCriterion.lean:28          entireL_ne_zero_of_primeError_le
+    - New/Main.lean:174                              New.grh
+    闭包中结论为 IsPolar 的声明（r 的生产者）：
+    - New/Endgame/PrimeError.lean:69                 isPolar_primeError
+
+[6] 替代路线审计：闭包内 lemma/theorem，结论含正性/位置，且语法陈述不含零点断言
+    全闭包候选 = 84（含大量无关领域，因闭包≈整树）
+    相关子树（New/ / Lib/Analytic/ / Lib/General/NumberTheory/）候选 = 33；其中结论含实部符号 = 6；陈述涉及零点阶/logDeriv = 0
+    [RE ] Lib/Analytic/DirichletTheta/MellinTheta.lean:33 mellin_differentiableOn_and_bounded          :: lemma mellin_differentiableOn_and_bounded {D} {f : ℝ → ℂ} (b : ∀ {t}, 0 < t → ‖f t‖ ≤ D * rexp (-...
+    [RE ] Lib/Analytic/DirichletTheta/MellinTheta.lean:99 gaussianMellin_differentiableOn_and_bdd      :: lemma gaussianMellin_differentiableOn_and_bdd : DifferentiableOn ℂ (gaussianMellin j) {z | 0 < z....
+    [   ] Lib/Analytic/DirichletTheta/MellinTheta.lean:168 thetaTailIntegral_zero_le_two_mul            :: lemma thetaTailIntegral_zero_le_two_mul (hχ : χ.IsPrimitive) {T : ℝ} (hT : 0 < T) (h : q ≤ T ^ 2)...
+    [   ] New/Curve/ConjugateGenerator.lean:15           Parameters.bigOmega_pos                      :: lemma bigOmega_pos {P s} : 0 < bigOmega P s
+    [   ] New/Curve/DepthPairs.lean:23                   Data.summable_localAsk                       :: lemma Data.summable_localAsk [Fact p.Prime] (h : chiK P.d p ≠ 1) y σ : Summable fun e ↦ ite (0 < ...
+    [   ] New/Curve/LiveSum.lean:96                      hasSum_live_inv_pow                          :: lemma _root_.hasSum_live_inv_pow {d p : ℕ} [Fact d.Prime] [Fact p.Prime] (h : chiK d p ≠ 1) c : H...
+    [   ] New/Data/DataExist.lean:20                     exists_three_term_free                       :: lemma exists_three_term_free {G H} [CommGroup G] [CommGroup H] (φ : G →* H) c g (n M L : ℕ) (hL :...
+    [   ] New/Data/Magnitudes.lean:43                    HasLogBound.pos                              :: lemma HasLogBound.pos [D.HasLogLower F l] : 0 < F
+    [   ] New/Data/Magnitudes.lean:137                   Data.le_m                                    :: lemma le_m : 10000 ≤ D.m
+    [   ] New/Data/Magnitudes.lean:197                   Data.k_pos                                   :: @[simp] lemma k_pos : 0 < D.k
+    [   ] New/Data/Weights.lean:21                       Data.nominalWeight_nonneg                    :: @[simp, bound] lemma nominalWeight_nonneg : 0 ≤ D.nominalWeight σ
+    [RE ] New/DiscreteSeries/TwoFactorSetup.lean:59      norm_sq_add_re_trace_le                      :: lemma norm_sq_add_re_trace_le (g : USign ε) (a C : ℝ) (v w : n → ℤ) (h : ∀ i j, a * v i ^ 2 ≤ w i...
+    [RE ] New/DiscreteSeries/TwoFactorSetup.lean:88      dsCoeff_mul_eq_of_zero_weight_block          :: lemma dsCoeff_mul_eq_of_zero_weight_block {σ} (z : ∀ x : X, ε (σ x) = 1 ∧ l.lowestKType (σ x) = 0...
+    [   ] New/Endgame/PrimeError.lean:41                 lambdaClass_nonneg_and_abs_le                :: lemma lambdaClass_nonneg_and_abs_le ν : 0 ≤ lambdaClass d M ν ∧ |lambdaClass d M ν| ≤ 2 * ν
+    [   ] New/Exchange/GridModuli.lean:35                Data.nStar_bounds                            :: lemma nStar_bounds : 2 * D.r ≤ D.b ∧ 300 * nStar D + D.t ≤ D.h₂ ∧ 0 < nStar D
+    [   ] New/Filling/BesselSystem.lean:20               Shape.openCellConst_pos                      :: lemma Shape.openCellConst_pos : 0 < 𝔰.openCellConst
+    [   ] New/Filling/BoxPartition.lean:401              HasLevel.minorNorm_pos                       :: lemma HasLevel.minorNorm_pos (h : S₁.HasLevel j' γ₂) : 0 < S₁.minorNorm j' γ₂
+    [   ] New/Filling/LinkPairing.lean:181               Filling.one_le_xRowsIndex_and_saturationIndex :: lemma one_le_xRowsIndex_and_saturationIndex (h : γ ∈ S.termsOver c s c') (hc : S.HasLevel j γ) : ...
+    [   ] New/Filling/LinkPairing.lean:239               Filling.exists_link_split_le_classGauge      :: lemma exists_link_split_le_classGauge γ' : (0 < S.latticeDisc c (commonLink γ γ') ∧ 1 ≤ S.frameVa...
+    [RE ] New/Filling/Moments.lean:40                    Filling.re_trace_besselS_le                  :: lemma re_trace_besselS_le [WeilData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdmissible] {i x} (hx : Is...
+    [   ] New/Filling/NearTerms.lean:65                  Filling.tsum_sublatticeDisc_inv_le           :: lemma Filling.tsum_sublatticeDisc_inv_le {E} [Field E] [CMType E] [StablyUnram E] {κ} [Fintype κ]...
+    [   ] New/Filling/Setup.lean:177                     Filling.frameScaleSq_pos                     :: @[simp] lemma frameScaleSq_pos : 0 < S.frameScaleSq v a
+    [   ] New/Filling/Setup.lean:179                     Filling.frameScaleProd_pos                   :: lemma frameScaleProd_pos : 0 < S.frameScaleProd
+    [   ] New/Filling/Setup.lean:273                     Filling.besselDegree_pos                     :: lemma besselDegree_pos : 0 < S.besselDegree
+    [   ] New/Filling/Setup.lean:384                     Filling.unipCovolume_pos                     :: lemma unipCovolume_pos : 0 < S.unipCovolume
+    [   ] New/Heights/Heights.lean:65                    HeightLe.nonneg                              :: lemma HeightLe.nonneg (h : HeightLe c 1) : 0 ≤ c
+    [   ] New/RealPlace/GramSectionBounds.lean:60        mem_openCell_iff                             :: lemma mem_openCell_iff : Z ∈ openCell ↔ 0 < gramDiscReal Z
+    [   ] New/RealPlace/GramSectionBounds.lean:81        cornerDefect_pos                             :: lemma cornerDefect_pos : 0 < cornerDefect Z
+    [   ] New/RealPlace/VolumeKernel.lean:138            frameVolume_pos                              :: lemma frameVolume_pos : 0 < frameVolume γ
+    [   ] New/Rows/LineCoordinates.lean:248              Data.exists_denom_linePolyCoords             :: lemma exists_denom_linePolyCoords : ∃ d ≤ 31 * D.m * ∑ τ, card (DetIndex j τ), ∃ H : ℤ, 0 < H ∧ H...
+    [   ] New/Rows/SparseThetaSum.lean:30                integral_mul_holMinorsPi_le                  :: lemma integral_mul_holMinorsPi_le : 0 < ∫ h, ‖holMinorsPi s k h‖ ^ 2 ∧ ∀ A, Continuous A → ∀ᵉ (C)...
+    [   ] New/Selmer/CrystallineRank.lean:28             finrank_crysCocycles_eq_add_neg_jumps        :: lemma finrank_crysCocycles_eq_add_neg_jumps [TopologicalSpace Γ] {E} [Field E] [UnramCMField E] {...
+    [RE ] New/Trace/BadShare.lean:92                     bad_share_le                                 :: lemma bad_share_le {n ι} [Fintype n] [Fintype ι] {k : ι → _} [∀ w, Field (k w)] [∀ w, Finite (k w...
+    相关子树中'结论含实部符号且语法含零点断言'的耦合声明 = 1：three_lines_bound_of_LFunction_eq_zero
+
+[6b] 审计结论（机械可核部分）
+    - 结论含实部符号且陈述涉及 analyticOrderNatAt/logDeriv 的闭包声明数 = 0
+    - 因此：没有任何位置无关声明以'零点阶（或 r）的实部符号'为结论；hr 槽只能内联证明（OneSidedCriterion.lean:33-36），其唯一零点信息来源是 hZ（:31）。
+
+[7] 见证链逐边核验（声明级引用 + 精确行文本）
+    PASS  New.grh -> entireL_ne_zero_of_primeError_le  [edge=True, line=True]  New/Main.lean:181
+          refine entireL_ne_zero_of_primeError_le (β := 8 * ε + 2⁻¹) (by grind)
+    PASS  entireL_ne_zero_of_primeError_le -> exists_entireL_quadTwist_ne_zero  [edge=True, line=True]  New/Endgame/OneSidedCriterion.lean:31
+          let ⟨d, e, hZ⟩ := exists_entireL_quadTwist_ne_zero |ρ.im| hβ ha (by grind)
+    PASS  exists_entireL_quadTwist_ne_zero -> zero_density_quadTwist  [edge=True, line=True]  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:200
+          (.trans (.of_norm_le fun x ↦ ?_) (.fun_sum (s := ⊤) fun ξ _ ↦ @zero_density_quadTwist N _ ξ _ hη
+    PASS  zero_density_quadTwist -> three_lines_bound_of_LFunction_eq_zero  [edge=True, line=True]  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:152
+          obtain ⟨⟨K, hK⟩, ⟨C, hC⟩, c, c0, hc⟩ := three_lines_bound_of_LFunction_eq_zero j,
+    PASS  zero_density_quadTwist -> sum_thetaTailIntegral_le  [edge=True, line=True]  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:153
+          sum_thetaTailIntegral_le j hη, @exists_pos_le_norm_gaussianMellin j
+    PASS  New.grh -> eventually_primeError_le_rpow  [edge=True, line=True]  New/Main.lean:190
+          eventually_primeError_le_rpow P (by grind)⟩
+    PASS  eventually_primeError_le_rpow -> isPolar_primeError  [edge=True, line=True]  New/Main.lean:152
+          ((isPolar_primeError PrimeSevenModEight.mod_eight (P.coprime_N₁_d
+    PASS  eventually_primeError_le_rpow -> exists_data  [edge=True, line=True]  New/Main.lean:151
+          filter_upwards [h.elim (exists_data P), tendsto_log_atTop.const_mul_atTop (r := 1e6) (by bound)
+    PASS  entireL_ne_zero_of_primeError_le -> IsPolar.landau  [edge=True, line=True]  New/Endgame/OneSidedCriterion.lean:32
+          use by_cases (entireL_ne_zero χ) (flip ?_ (((h d e).1.elim isPolar_primeError).landau (by bound)
+    PASS  entireL_ne_zero_of_primeError_le -> isPolar_primeError  [edge=True, line=True]  New/Endgame/OneSidedCriterion.lean:32
+          use by_cases (entireL_ne_zero χ) (flip ?_ (((h d e).1.elim isPolar_primeError).landau (by bound)
+    PASS  entireL_ne_zero_of_primeError_le -> entireL_ne_zero  [edge=True, line=True]  New/Endgame/OneSidedCriterion.lean:35
+          (tendsto_sub_mul_logDeriv_entireL _).1.2, *, normSq, entireL_ne_zero, (hβ.trans hρ).trans',
+    PASS  entireL_ne_zero_of_primeError_le -> tendsto_sub_mul_logDeriv_entireL  [edge=True, line=True]  New/Endgame/OneSidedCriterion.lean:35
+          (tendsto_sub_mul_logDeriv_entireL _).1.2, *, normSq, entireL_ne_zero, (hβ.trans hρ).trans',
+
+[8] BFS 最短引用链（V1）
+    New.grh -> zero_density_quadTwist:
+      New.grh (New/Main.lean:174) -> entireL_ne_zero_of_primeError_le (New/Endgame/OneSidedCriterion.lean:28)
+          见证行 New/Main.lean:181: refine entireL_ne_zero_of_primeError_le (β := 8 * ε + 2⁻¹) (by grind)
+      entireL_ne_zero_of_primeError_le (New/Endgame/OneSidedCriterion.lean:28) -> exists_entireL_quadTwist_ne_zero (Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193)
+          见证行 New/Endgame/OneSidedCriterion.lean:31: let ⟨d, e, hZ⟩ := exists_entireL_quadTwist_ne_zero |ρ.im| hβ ha (by grind)
+      exists_entireL_quadTwist_ne_zero (Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193) -> zero_density_quadTwist (Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147)
+          见证行 Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:200: (.trans (.of_norm_le fun x ↦ ?_) (.fun_sum (s := ⊤) fun ξ _ ↦ @zero_density_quadTwist N _ ξ _ hη
+    New.grh -> IsPolar.landau:
+      New.grh (New/Main.lean:174) -> entireL_ne_zero_of_primeError_le (New/Endgame/OneSidedCriterion.lean:28)
+          见证行 New/Main.lean:181: refine entireL_ne_zero_of_primeError_le (β := 8 * ε + 2⁻¹) (by grind)
+      entireL_ne_zero_of_primeError_le (New/Endgame/OneSidedCriterion.lean:28) -> IsPolar.landau (Lib/Analytic/Landau/PolarLandau.lean:88)
+          见证行 New/Endgame/OneSidedCriterion.lean:32: use by_cases (entireL_ne_zero χ) (flip ?_ (((h d e).1.elim isPolar_primeError).landau (by bound)
+    New.grh -> exists_entireL_quadTwist_ne_zero:
+      New.grh (New/Main.lean:174) -> entireL_ne_zero_of_primeError_le (New/Endgame/OneSidedCriterion.lean:28)
+          见证行 New/Main.lean:181: refine entireL_ne_zero_of_primeError_le (β := 8 * ε + 2⁻¹) (by grind)
+      entireL_ne_zero_of_primeError_le (New/Endgame/OneSidedCriterion.lean:28) -> exists_entireL_quadTwist_ne_zero (Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193)
+          见证行 New/Endgame/OneSidedCriterion.lean:31: let ⟨d, e, hZ⟩ := exists_entireL_quadTwist_ne_zero |ρ.im| hβ ha (by grind)
+
+[9] 锚点行核验（文件:行 必须含子串）
+    PASS  New/Main.lean:121  <<lemma star_inequality>>
+    PASS  New/Main.lean:149  <<lemma eventually_primeError_le_rpow>>
+    PASS  New/Main.lean:174  <<lemma New.grh : DirichletLNonvanishingRightOfHalf>>
+    PASS  New/Main.lean:176  <<set ε := (ρ.re ⊓ 1 - 2⁻¹) / 51>>
+    PASS  New/Main.lean:181  <<entireL_ne_zero_of_primeError_le>>
+    PASS  New/Main.lean:190  <<eventually_primeError_le_rpow P>>
+    PASS  New/Main.lean:200  <<lemma New.zeta_zeros_on_line>>
+    PASS  Main.lean:4  <<theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh>>
+    PASS  Main.lean:10  <<theorem LFunction_eq_zero_re : DirichletLZerosOnLine := New.zeros_on_line New.grh>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:25  <<lemma three_lines_bound_of_LFunction_eq_zero>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:28  <<χ.LFunction s = 0>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:131  <<lemma sum_thetaTailIntegral_le>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147  <<lemma zero_density_quadTwist>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:148  <<∃ s, 1 / 2 + 9 * η ≤ re s>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:149  <<entireL (quadTwist ξ d) s = 0>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:152  <<three_lines_bound_of_LFunction_eq_zero>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:153  <<sum_thetaTailIntegral_le>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193  <<lemma exists_entireL_quadTwist_ne_zero>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:198  <<not_summable_residueClass_prime_div>>
+    PASS  Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:200  <<zero_density_quadTwist>>
+    PASS  New/Endgame/OneSidedCriterion.lean:28  <<lemma entireL_ne_zero_of_primeError_le>>
+    PASS  New/Endgame/OneSidedCriterion.lean:31  <<exists_entireL_quadTwist_ne_zero>>
+    PASS  New/Endgame/OneSidedCriterion.lean:32  <<.landau>>
+    PASS  New/Endgame/OneSidedCriterion.lean:33  <<le_total · 1 |>.rec ?_ ?_>>
+    PASS  New/Endgame/OneSidedCriterion.lean:35  <<tendsto_sub_mul_logDeriv_entireL>>
+    PASS  Lib/Analytic/Landau/PolarLandau.lean:34  <<def IsPolar>>
+    PASS  Lib/Analytic/Landau/PolarLandau.lean:55  <<lemma entireL_ne_zero>>
+    PASS  Lib/Analytic/Landau/PolarLandau.lean:64  <<analyticOrderNatAt (entireL χ) s = 0>>
+    PASS  Lib/Analytic/Landau/PolarLandau.lean:88  <<lemma IsPolar.landau>>
+    PASS  Lib/Analytic/Landau/PolarLandau.lean:88  <<(hr : ∀ x, β < x → 0 ≤ (r x).re)>>
+    PASS  New/Data/DataExist.lean:49  <<lemma exists_data>>
+    PASS  New/Endgame/PrimeError.lean:39  <<logDerivMean>>
+    PASS  New/Endgame/PrimeError.lean:41  <<lemma lambdaClass_nonneg_and_abs_le>>
+    PASS  New/Endgame/PrimeError.lean:69  <<lemma isPolar_primeError>>
+    PASS  Statements.lean:6  <<DirichletLNonvanishingRightOfHalf>>
+    PASS  Statements.lean:10  <<DirichletLZerosOnLine>>
+    PASS  Lib/General/NumberTheory/QuadField.lean:26  <<def quadTwist>>
+    PASS  Lib/General/NumberTheory/QuadField.lean:31  <<def entireL>>
+
+[10] zero_density_quadTwist 陈述逐字（供档案 §3 引用）
+    :147  lemma zero_density_quadTwist (hη : 0 < η) (y : ℝ) : (fun x : ℕ ↦ (#{d ∈ Ioc 0 x |
+    :148      ∃ _ : Fact d.Prime, d % 8 = 7 ∧ N.Coprime d ∧ ∃ s, 1 / 2 + 9 * η ≤ re s ∧ |im s| ≤ y ∧
+    :149      entireL (quadTwist ξ d) s = 0} : ℝ)) =O[atTop] fun x ↦ (x : ℝ) ^ (1 - η / 2) := by
+
+[11] sorry/axiom 全树扫描（Gate 0 相关；文本级，去注释/字符串）
+    sorry/sorryAx 出现 = 0
+    axiom 声明 = 0
+
+[12] 摘要
+    DECISIVE 声明 = 18；Z_syn = 8；P_syn = 10；Z_sem（含 hr）= 9
+    S_direct = 43；其中 Z_syn = 0
+    闭包上界 = 8925 声明 / 全树 10380；闭包 lemma/theorem = 6051，Z_syn = 10
+    依赖 zero_density 的闭包 lemma/theorem = 4
+    相关子树正性候选 = 33；实部符号 = 6；涉及零点阶 = 0
+    见证链 = 全部通过；锚点 = 全部通过
+
+[13] 档案引用一致性（Indep.md 内全部 `.lean:行号` 的行号存在性）
+    可解析引用 = 73（去重后 39 条，覆盖 18 个文件）；越界 = 0；未解析名字 = 0
+    Indep.md 行数 = 208（要求 ≥80：PASS）；七节标题缺失 = 无；七项点名缺失 = 无

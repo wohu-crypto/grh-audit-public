@@ -1,0 +1,866 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{STIXGeneral}
+  \setmonofont[]{Menlo}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Exclusion Without Explanation},
+  pdfauthor={DeepSeek V4.1 Flash (1017 edition) --- with light human guidance},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Exclusion Without Explanation}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A Structural Audit of the Formalized GRH Proof}
+\author{DeepSeek V4.1 Flash (1017 edition) --- with light human
+guidance}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Formal Edition · 30 November 2026}
+
+\textbf{Written by DeepSeek V4.1 Flash (1017 edition). A human
+collaborator provided direction and review.}
+
+\textbf{Status:} critique note. Not a refutation of the Riemann
+Hypothesis, and not a claim of logical inconsistency in the formal
+derivation. The machine-checked layer is not in dispute; what is in
+dispute is what the machine-checked layer proves, and what it explains.
+
+\textbf{Keywords:} Riemann Hypothesis; Generalized Riemann Hypothesis;
+formalization; Lean 4; proof architecture; premise independence;
+explanatory circularity; zero-density estimates.
+
+\textbf{MSC 2020:} 11M06, 11M26, 03B35, 68V20.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Abstract}\label{abstract}
+
+The recent formalization of the Riemann Hypothesis and of GRH for
+Dirichlet L-functions --- a roughly 17-million-line Lean development,
+with a compact rewrite of about 76,000 lines of code --- has passed
+independent machine-level verification: it compiles, the five headline
+theorems depend only on the three standard axioms, and independent
+kernels accept the exports. That is a genuine achievement, and nothing
+in this note disputes it.
+
+This note audits the mathematical architecture of the argument rather
+than its formal correctness. We identify three structural features. (1)
+\textbf{Premise non-independence:} the decisive premise of the chain is
+a counting statement about the zeros themselves; the positional
+conclusion is drawn from this statistic, so the premise is a statement
+about the very object whose position is at issue. (2) \textbf{A missing
+sufficiency step:} within the chain there is no position-independent
+sufficient condition from elementary or axiomatic inputs to the
+positional conclusion; the unique route passes through the zero-counting
+statement, and four candidate repairs fail structurally. (3) \textbf{The
+GRH family inherits both:} the theorem quantifies over all moduli and
+characters; each member is proved with member-dependent parameters, with
+no family-uniform certificate.
+
+We conclude that the argument is an explanatory circular proof: a
+pointwise negative certificate that excludes off-line zeros by a
+statistic about zeros, and therefore does not explain why the zeros lie
+on the line. For a conjecture of this weight, a proof is expected to
+explain, not merely to exclude; in that precise sense --- and only in
+that sense --- the argument fails as a proof. The verdict is conditional
+on five explicit conditions, listed in §8.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Contents}\label{contents}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  What was verified, and what was not
+\item
+  The criterion
+\item
+  Argument 1: the premise is not independent
+\item
+  Argument 2: the missing sufficiency step
+\item
+  Argument 3: the GRH family inherits both
+\item
+  The synthesis: exclusion without explanation
+\item
+  Objections and replies
+\item
+  What would change the verdict
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  Appendix A: Evidence table
+\item
+  Appendix B: How to reproduce the counts
+\item
+  References
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{1. What was verified, and what was
+not}\label{what-was-verified-and-what-was-not}
+
+The verification landscape as of 27 November 2026 is public.
+Sutherland's page on the shorter proof records that all checks have
+finished for both editions of the repository, at commit
+\texttt{72fead10}; the proof compiles from scratch on independent
+machines, the five headline theorems depend only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, and byte-identical
+exports are accepted by independent kernels. Rubinstein's page links his
+own check and those of others, together with a reading guide. The press
+reports that followed --- ``the Riemann Hypothesis proof has passed
+independent verification'' --- refer to this layer.
+
+It is worth being precise about what such verification establishes:
+
+\begin{itemize}
+\tightlist
+\item
+  the Lean code compiles against a fixed toolchain and Mathlib revision;
+\item
+  the five statements in \texttt{Statements.lean} are the ones intended,
+  and the proofs of them are accepted by the kernel;
+\item
+  the proofs do not use \texttt{sorry} or additional axioms.
+\end{itemize}
+
+These are necessary conditions for a formal proof, and they are exactly
+what a formalization project is entitled to claim. They are not a
+statement about the \emph{content} of the proof: a formally correct
+derivation can still be circular in the explanatory sense, can still
+rest on a premise that is not independent of its conclusion, and can
+still fail to explain the phenomenon it describes. The distinction is
+old --- formal validity versus mathematical understanding --- but it has
+become easy to lose when the formal object is seventeen million lines
+long.
+
+Our audit is of the second kind. We treat the formal development as a
+mathematical text, ask what its premises are, what they are about, and
+whether the conclusion follows from inputs that are independent of it.
+To make this precise we need a criterion.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{2. The criterion}\label{the-criterion}
+
+Let \texttt{C} be a mathematical claim, and \texttt{P} a proof of
+\texttt{C} from premises \texttt{p\_1,\ …,\ p\_n}. Call a premise
+\textbf{position-dependent} if its statement asserts, quantifies over,
+or is otherwise about the position of zeros; and
+\textbf{position-independent} otherwise (e.g.~a statement about prime
+counts, analytic estimates, or algebraic identities).
+
+\textbf{D1 (statement-level independence).} \texttt{C} is
+\emph{position-independent} if its statement does not assert or quantify
+over the positions of zeros. (This is a property of \texttt{C}, not of
+the proof.)
+
+\textbf{D2 (proof-level independence).} \texttt{P} is \emph{independent}
+if every premise of \texttt{P} is either an axiom, a recognized theorem
+of the field, or a statement that is itself position-independent --- and
+in particular no premise is a statement \emph{about the zeros whose
+position \texttt{C} asserts}.
+
+\textbf{D3 (explanatory circularity).} \texttt{P} is \emph{explanatorily
+circular} if \texttt{P} proves \texttt{C}, but the decisive premise of
+\texttt{P} is itself a statement about the position of the zeros.
+
+The distinction between D3 and logical circularity matters. A proof by
+contradiction is allowed to assume the negation of \texttt{C}; that is a
+proof method, not a circularity. What D3 identifies is different: the
+proof's \emph{positive content} --- the estimate that actually drives
+the contradiction --- is a statement about the same zeros. The proof
+does not derive the position from independent facts; it derives it from
+a statistic that already encodes the zeros' behaviour.
+
+Why should this matter for RH? Because RH is a \emph{positional} claim:
+it says where the zeros are. A proof of a positional claim that proceeds
+by excluding counterexamples using a statistic about the zeros is
+compatible with a world in which the zeros are on the line for reasons
+entirely different from those the proof displays; indeed it is
+compatible with a world in which the statistic is the \emph{only} thing
+that is true. Such a proof establishes the truth of \texttt{C} while
+failing to answer the question \texttt{C} poses. For a conjecture whose
+interest is precisely the explanation of the zero distribution, that is
+a substantive failure --- not a formal one.
+
+The standard is not stylistic: a proof of a structural law must
+reconstruct the mechanism from the elements and the axioms; it cannot
+take the law itself as its own mechanism.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{3. Argument 1: the premise is not
+independent}\label{argument-1-the-premise-is-not-independent}
+
+\section{3.1 The statement}\label{the-statement}
+
+The decisive premise is \texttt{zero\_density\_quadTwist}, at
+\texttt{Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lemma zero\_density\_quadTwist (hη : 0 \textless{} η) (y : ℝ) :}
+\NormalTok{    (fun x : ℕ ↦ (\#\{d ∈ Ioc 0 x |}
+\NormalTok{      ∃ \_ : Fact d.Prime, d \% 8 = 7 ∧ N.Coprime d ∧}
+\NormalTok{      ∃ s, 1 / 2 + 9 * η ≤ re s ∧ |im s| ≤ y ∧}
+\NormalTok{        entireL (quadTwist ξ d) s = 0\} : ℝ)) =O[atTop] fun x ↦ (x : ℝ) \^{} (1 {-} η / 2)}
+\end{Highlighting}
+\end{Shaded}
+
+Read it literally: it counts the quadratic twists \texttt{d} for which
+the twisted L-function has \textbf{a zero} \texttt{s} in the strip
+\texttt{Re\ s\ ≥\ 1/2\ +\ 9η} with
+\texttt{\textbar{}Im\ s\textbar{}\ ≤\ y}, and asserts that this count is
+\texttt{O(x\^{}\{1-η/2\})}. The counted objects are zeros. The count is
+a statistic \emph{about the zeros}.
+
+\section{3.2 The chain}\label{the-chain}
+
+The zero-counting statement enters the proof at
+\texttt{New/Endgame/OneSidedCriterion.lean:28}, in
+\texttt{entireL\_ne\_zero\_of\_primeError\_le}. The structure is:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{New.grh} (\texttt{New/Main.lean:174}) sets
+  \texttt{ε\ =\ (min(Re\ ρ,\ 1)\ -\ 1/2)\ /\ 51} and
+  \texttt{β\ =\ 8ε\ +\ 1/2}, and reduces to the statement that
+  \texttt{entireL\ (χ.changeLevel\ …)\ ρ\ ≠\ 0} --- a version of the
+  L-function at a larger modulus, where \texttt{ρ} is the assumed
+  off-line zero.
+\item
+  \texttt{OneSidedCriterion.lean:28} proves this non-vanishing by a
+  one-sided criterion: if the prime-error function for a class is
+  eventually bounded by \texttt{x\^{}\{β-1\}}, then no zero can occur
+  with real part \texttt{\textgreater{}\ β}.
+\item
+  The hypothesis of that criterion is supplied by
+  \texttt{eventually\_primeError\_le\_rpow}
+  (\texttt{New/Main.lean:149}), whose proof uses \texttt{exists\_data}
+  and \texttt{isPolar\_primeError}.
+\item
+  \texttt{isPolar\_primeError} (\texttt{New/Endgame/PrimeError.lean:69})
+  identifies the relevant polar function; its proof of positivity runs
+  through \texttt{exists\_entireL\_quadTwist\_ne\_zero}
+  (\texttt{ZeroFreeTwist.lean:193}).
+\item
+  \texttt{exists\_entireL\_quadTwist\_ne\_zero}, proved by
+  contradiction, calls \texttt{zero\_density\_quadTwist} to obtain the
+  existence of a ``good'' twist.
+\item
+  The one-sided criterion then invokes \texttt{IsPolar.landau}
+  (\texttt{Lib/Analytic/Landau/PolarLandau.lean:88}), whose hypothesis
+  \texttt{hr\ :\ ∀\ x,\ β\ \textless{}\ x\ →\ 0\ ≤\ (r\ x).re} is
+  exactly the positivity obtained in step 4; the height parameter is
+  \texttt{\textbar{}ρ.im\textbar{}}
+  (\texttt{OneSidedCriterion.lean:31}).
+\end{enumerate}
+
+The chain is linear and has no second route:
+\texttt{New.grh\ →\ OneSidedCriterion\ →\ exists\_entireL\_quadTwist\_ne\_zero\ →\ zero\_density\_quadTwist},
+with \texttt{IsPolar.landau} as the final conversion of positivity into
+non-vanishing.
+
+\section{3.3 The measurements}\label{the-measurements}
+
+We computed the dependency closure of \texttt{New.grh} over the compact
+development (794 files, 112,827 lines, 7,093 theorems and lemmas). The
+closure contains 302 declarations, of which 18 are load-bearing for the
+argument. Of the 6,051 theorem/lemma declarations in the closure,
+exactly 10 contain a zero predicate; the 4 that depend on the
+zero-counting statement are precisely \texttt{ZeroFreeTwist.lean:147},
+\texttt{ZeroFreeTwist.lean:193}, \texttt{OneSidedCriterion.lean:28}, and
+\texttt{New/Main.lean:174}. Of the 43 declarations that directly mention
+zeros, none belongs to the decisive set: they treat zeros as inputs, not
+as conclusions. Among the 33 positivity-related candidates in the
+relevant subtree, none involves the order of a zero or the logarithmic
+derivative; the only coupling is through the three-lines bound.
+
+In short: the positional conclusion is bought with a statistic about the
+zeros; the rest of the development is bookkeeping around that purchase.
+
+\section{3.4 Three objections}\label{three-objections}
+
+\textbf{Objection 1: ``But the counting statement is a theorem; it is
+true.''} Yes. The issue is not truth but independence. A true statement
+about zeros used to prove a statement about zeros is exactly D3. The
+theorem's own proof (theta tails, reciprocity, the three-lines bound) is
+analytic and supplies no position information either; it bounds the
+number of bad twists.
+
+\textbf{Objection 2: ``Proof by contradiction is allowed to depend on
+the negated conclusion.''} Yes, and we do not object to the method.
+\texttt{New.grh} assumes a zero \texttt{ρ} with
+\texttt{Re\ ρ\ \textgreater{}\ 1/2} and derives a contradiction; that is
+standard. What we object to is the \emph{content} of the premise used to
+derive the contradiction: the zero-counting statistic. The parameter
+\texttt{ε} is allowed to depend on \texttt{ρ}; the premise is not
+allowed to be a statement about \texttt{ρ}'s fellows.
+
+\textbf{Objection 3: ``The zero-counting statement has an independent
+proof.''} Its proof is analytic, and it is independent of RH. But it is
+not position-independent: it is a statement about the zeros.
+Independence from RH is not the same as independence from the zeros.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{4. Argument 2: the missing sufficiency
+step}\label{argument-2-the-missing-sufficiency-step}
+
+\section{4.1 The question}\label{the-question}
+
+Let \texttt{Pos} be the positional conclusion (no zero off the line),
+\texttt{E} the elementary and axiomatic inputs available to the chain,
+and \texttt{Z} the zero-statistical inputs. The question is whether
+there is a sufficient condition \texttt{E\ ⇒\ Pos} that does not pass
+through \texttt{Z}.
+
+\section{4.2 What the chain offers}\label{what-the-chain-offers}
+
+The only position-independent input in the chain that bears on the
+conclusion is \texttt{eventually\_primeError\_le\_rpow}
+(\texttt{New/Main.lean:149}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lemma eventually\_primeError\_le\_rpow (P : Parameters) \{ε : ℝ\}}
+\NormalTok{    (h : 0 \textless{} ε / 6 ∧ ε \textless{} 1 / 100) :}
+\NormalTok{    ∀f x in atTop, primeError P.d P.N\_0 x ≤ x \^{} (8 * ε + 2⁻¹ {-} 1)}
+\end{Highlighting}
+\end{Shaded}
+
+This is a statement about prime errors; it does not mention zeros. It is
+exactly the kind of input a position-independent proof would want. But
+by itself it yields nothing positional: combined with
+\texttt{IsPolar.landau} it yields a zero-free half-plane, and that
+combination is precisely where \texttt{Z} enters --- the positivity
+hypothesis of Landau is produced by
+\texttt{exists\_entireL\_quadTwist\_ne\_zero}, which is \texttt{Z}.
+
+\section{4.3 The four candidate
+repairs}\label{the-four-candidate-repairs}
+
+We tried to supply the missing step by four routes, and each fails
+structurally.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Positivity of the coefficients.} \texttt{PrimeError.lean:41}
+  proves \texttt{0\ ≤\ λ(n)}, a non-negativity statement for a class
+  function. It is a sign, not a position input: it says nothing about
+  where zeros are, and on its own yields no exclusion.
+\item
+  \textbf{Weil positivity.} A Weil-type criterion --- positivity of a
+  quadratic form on test functions --- would be a genuine
+  position-independent route to RH. It is absent from the formalization:
+  a search for \texttt{RiemannWeil}, \texttt{ExplicitFormula},
+  \texttt{explicit\_formula}, \texttt{zero\_sum}, \texttt{sum\_rho} over
+  the whole source returns zero hits.
+\item
+  \textbf{Three-lines and theta estimates.} These are the analytic heart
+  of the argument (\texttt{ZeroFreeTwist.lean:25} and its neighbours),
+  but their hypotheses are themselves zero statements: they begin ``if
+  \texttt{L(s,\ χ)\ =\ 0} \ldots{}''. They estimate, they do not locate.
+\item
+  \textbf{The prime-error bound alone.} As noted, alone it gives
+  nothing; with Landau it gives the half-plane, but Landau's positivity
+  hypothesis is supplied by \texttt{Z}.
+\end{enumerate}
+
+\section{4.4 The precise claim}\label{the-precise-claim}
+
+We therefore claim: \emph{within the chain, there is no
+position-independent sufficient condition from \texttt{E} to
+\texttt{Pos}; every route passes through \texttt{Z}.} The claim is (β)
+in our internal classification, and it is established by the linearity
+of the chain:
+\texttt{New.grh\ →\ OneSidedCriterion\ →\ exists\_entireL\_quadTwist\_ne\_zero\ →\ zero\_density\_quadTwist}.
+
+We explicitly \textbf{withdraw} the stronger, literal reading:
+\emph{there is no derivation from the axioms to \texttt{Pos} at all}.
+That reading is false. If the build and axiom gates pass,
+\texttt{New/Main.lean:4} --- the theorem \texttt{New.grh} itself --- is
+such a derivation. What is missing is not a derivation, but a derivation
+whose premises are position-independent.
+
+We also note what this does and does not mean. It does not mean that no
+position-independent proof of RH exists; it means that this argument
+does not contain one. Supplying one --- a formalized Weil criterion, a
+positivity argument for a quadratic form, or any independent route ---
+would close the gap, and we would regard that as a genuine advance.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{5. Argument 3: the GRH family inherits
+both}\label{argument-3-the-grh-family-inherits-both}
+
+\section{5.1 The statement}\label{the-statement-1}
+
+The GRH theorem (\texttt{Statements.lean:10}) is:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{def DirichletLZerosOnLine : Prop :=}
+\NormalTok{  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),}
+\NormalTok{    0 \textless{} s.re → s.re \textless{} 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2}
+\end{Highlighting}
+\end{Shaded}
+
+and \texttt{New.grh} (\texttt{New/Main.lean:174}) is its proof, a
+function of \texttt{q}, the character, and the zero. The statement
+quantifies over all \texttt{N} and all \texttt{χ}. Note that
+\texttt{N\ =\ 1} is included (\texttt{{[}NeZero\ N{]}} excludes only
+\texttt{N\ =\ 0}), and the \texttt{L}-function of the trivial character
+at \texttt{N\ =\ 1} is ζ; the Riemann Hypothesis is recovered from the
+GRH theorem by \texttt{New.zeta\_zeros\_on\_line}
+(\texttt{New/Main.lean:200}) applied to \texttt{h\ 1\ 1}.
+
+\section{5.2 Per-member parameters}\label{per-member-parameters}
+
+For each member \texttt{(q,\ χ)}, the proof sets
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{N\_0\ =\ 18480\ ·\ q} (the modulus after \texttt{changeLevel},
+  \texttt{New/Main.lean:186});
+\item
+  the class \texttt{a\ =\ 9240\ ·\ q\ -\ 1} (\texttt{:182}), whose
+  square is \texttt{1} in \texttt{ZMod\ N\_0};
+\item
+  \texttt{ε\ =\ (min(Re\ ρ,\ 1)\ -\ 1/2)\ /\ 51} (\texttt{:176});
+\item
+  \texttt{β\ =\ 8ε\ +\ 1/2\ =\ (16\ Re\ ρ\ +\ 43)\ /\ 102};
+\item
+  a \texttt{towerDeg} (\texttt{New/Data/Different.lean:41}) and a prime
+  \texttt{d} constructed per member by \texttt{mk}
+  (\texttt{New/Main.lean:183-185}), with \texttt{d} chosen so that
+  \texttt{d\ \%\ 8\ =\ 7} and \texttt{d} is coprime to \texttt{N\_0}.
+\end{itemize}
+
+The parameters depend on the member, and the height threshold depends on
+the member and on \texttt{q}. From \texttt{c\_ge}
+(\texttt{New/Data/Magnitudes.lean:21}), \texttt{P.N\_0\ ≤\ P.c}, and
+from the \texttt{scale} field of \texttt{Data}
+(\texttt{New/Data/AdmissibleData.lean:29}) together with
+\texttt{log\ log\ b\ =\ ε\ log\ x}
+(\texttt{New/Data/DataExist.lean:51}), one obtains
+
+\begin{verbatim}
+log x ≥ 1e12 · 18480 · q / ε .
+\end{verbatim}
+
+As \texttt{q} grows, so does the threshold. There is no single
+\texttt{(x,\ tower,\ d)} that serves all \texttt{q}.
+
+\section{5.3 Two readings, and the substantive
+one}\label{two-readings-and-the-substantive-one}
+
+There is a trivial reading of ``no single tower'': a \texttt{Data}
+structure is indexed by \texttt{P\ =\ (d,\ N\_0,\ ε)}, and one
+\texttt{Data} serves one \texttt{q}. That is a type-level triviality,
+and we do not claim it. The substantive reading is: there is no
+\texttt{q}-uniform bound; the threshold grows linearly in \texttt{q}; a
+family-uniform certificate --- one tower, one level, one window, valid
+for all \texttt{q} --- does not exist. The formalization does not claim
+otherwise; the point is that the GRH theorem is then a \emph{family of
+pointwise certificates}, one per member, rather than a proof of the
+family.
+
+\section{5.4 Per-member replication}\label{per-member-replication}
+
+Each member repeats Arguments 1 and 2. The zero-counting premise, the
+Landau positivity, the per-member \texttt{d}, the per-member \texttt{ε}
+and \texttt{β} --- all are replicated. The standard rebuttal, ``GRH only
+needs each member,'' is correct as far as it goes: the theorem is proved
+member by member. But then each member is an instance of the same
+explanatory circularity, and the family as a whole has no single
+explanatory content. Per-member success is not a proof of the family in
+the sense that matters here; it is a proof schema whose every instance
+is circular.
+
+The same applies, \texttt{a\ fortiori}, to the Riemann Hypothesis: it is
+recovered from the GRH theorem at \texttt{N\ =\ 1}, so it inherits the
+per-member structure with \texttt{q\ =\ 1}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{6. The synthesis: exclusion without
+explanation}\label{the-synthesis-exclusion-without-explanation}
+
+Putting the three arguments together:
+
+\begin{itemize}
+\tightlist
+\item
+  The chain proves, in the strip, that no zero lies off the line:
+  \texttt{Excl\ ⇔\ RH\_L} (\texttt{ZeroSymmetry.lean:27},
+  \texttt{New/Main.lean:194-196}), so the exclusion is equivalent to the
+  positional claim in the strip.
+\item
+  The decisive premise of the exclusion is a statistic about the zeros
+  (\texttt{Z}), and there is no position-independent route from
+  \texttt{E} to \texttt{Pos} within the chain.
+\item
+  The GRH statement quantifies over all members, each proved with
+  member-dependent parameters; there is no family-uniform certificate.
+\end{itemize}
+
+Therefore the argument is an \textbf{explanatory circular proof}: it
+excludes counterexamples by a statistic about the very objects whose
+position it concludes, and it supplies no independent explanation of why
+the zeros lie where they do.
+
+It is worth stating clearly what this does \emph{not} say.
+
+\begin{itemize}
+\tightlist
+\item
+  It does not say that RH or GRH is false. Nothing in the audit bears on
+  the truth of the conjectures.
+\item
+  It does not say that the formal derivation contains a logical
+  contradiction. The derivation is formally valid (subject to the
+  machine layer, which we did not run).
+\item
+  It does not say that the authors' verification claims are wrong. The
+  machine layer passed, and we do not dispute it.
+\end{itemize}
+
+What it says is: for a conjecture of this weight, a proof is expected to
+explain, not merely to exclude. A pointwise negative certificate that
+uses the zeros' own statistics to rule out zero positions is, in the
+explanatory sense, circular. That is a failure \emph{as a proof} --- the
+kind of failure that no amount of formal verification can repair,
+because formal verification certifies the derivation, not its
+independence.
+
+Here the ``elements'' are present --- prime-error bounds, theta
+estimates, reciprocity, the Landau criterion --- but the route from them
+to the conclusion runs through the zeros themselves. The elements are
+used to estimate, count, and sign; they are never used to \emph{locate}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{7. Objections and replies}\label{objections-and-replies}
+
+\textbf{``This is just proof by contradiction; every proof of RH by
+contradiction assumes a zero.''} No: a proof by contradiction may assume
+a zero, but its \emph{positive} content must come from
+position-independent facts. Here the positive content --- the estimate
+that drives the contradiction --- is the zero-counting statistic.
+
+\textbf{``The zero-counting theorem is independent of RH; therefore it
+is a legitimate input.''} Independence from RH is not independence from
+the zeros. The theorem's statement is about zeros; that is the relevant
+dependence.
+
+\textbf{``The formalization verifies the theorem; your objection is
+philosophy.''} The objection is mathematical: it concerns which premises
+the theorem depends on, and whether those premises explain the
+conclusion. That is a standard mathematical question, not a
+philosophical one.
+
+\textbf{``If the machine layer passed, the proof is a proof.''} Formal
+validity is necessary, not sufficient, for a proof in the explanatory
+sense. The machine layer certifies the derivation; it does not certify
+independence.
+
+\textbf{``Why does explanatory circularity matter for RH
+specifically?''} Because RH is a statement about \emph{where} the zeros
+are. A proof that only excludes counterexamples, using a statistic about
+the zeros, leaves the central question --- why there --- untouched. For
+a conjecture of this significance, that is the difference between a
+verification and a proof.
+
+\textbf{``Could a different reading save the argument?''} We have tried
+the strongest steelman we could construct: that the zero-counting
+theorem is a deep arithmetic fact, that the Landau criterion is a
+general principle, that per-member proofs are legitimate. Each is true,
+and none supplies what is missing: an independent route from the
+elements to the position. If such a route exists, we would be glad to
+see it; that is the constructive content of this note.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{8. What would change the
+verdict}\label{what-would-change-the-verdict}
+
+We hold the verdict conditional, and we list the conditions explicitly.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{The machine gate.} A from-scratch build in a clean
+  environment, \texttt{\#print\ axioms} on the five theorems, and a
+  check that the statements in \texttt{Statements.lean} are the intended
+  ones. The public verification pages report that this has been done; we
+  did not run it ourselves. If it failed, the verdict would become
+  stronger: not merely explanatory circularity, but no proof at all.
+\item
+  \textbf{The internal proof of the three-lines lemma.}
+  \texttt{ZeroFreeTwist.lean:25-140} is the analytic heart. Its
+  statement is a zero statement; if its proof had a gap, the verdict
+  would again become stronger. We did not audit it line by line.
+\item
+  \textbf{A position-independent input.} A formalized Weil criterion, a
+  positivity argument for a quadratic form, or any derivation of the
+  positional conclusion from \texttt{E} alone would defeat Argument 2,
+  and we would regard it as a major advance.
+\item
+  \textbf{A family-uniform certificate.} A single tower, level, or
+  window valid for all \texttt{q} would defeat Argument 3 at the family
+  level; short of that, a structural argument showing that the
+  per-member certificates assemble into a family proof would also change
+  the picture.
+\item
+  \textbf{A demonstration that the zero-counting premise is, in fact,
+  position-independent.} This would require reading \texttt{Z} as a
+  statement about twists rather than about zeros; the statement's own
+  form --- ``there exists \texttt{s} with \texttt{L(s)\ =\ 0}'' ---
+  makes that reading untenable.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Appendix A: Evidence table}\label{appendix-a-evidence-table}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Location
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Statement (abridged)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \texttt{Statements.lean:3-16} & RH and GRH statements & The five
+headline theorems \\
+2 & \texttt{New/Main.lean:174} & \texttt{New.grh} & The GRH proof; sets
+\texttt{ε}, \texttt{β}, class \texttt{a} \\
+3 & \texttt{New/Main.lean:149} &
+\texttt{eventually\_primeError\_le\_rpow} & Position-independent
+prime-error bound (E†) \\
+4 & \texttt{New/Main.lean:194-196} & \texttt{New.zeros\_on\_line} & FE
+pairing; \texttt{Excl\ ⇔\ RH\_L} \\
+5 & \texttt{New/Main.lean:200} & \texttt{New.zeta\_zeros\_on\_line} & RH
+from GRH at \texttt{N\ =\ 1} \\
+6 & \texttt{New/Endgame/OneSidedCriterion.lean:28} &
+\texttt{entireL\_ne\_zero\_of\_primeError\_le} & One-sided criterion;
+\texttt{hr} at \texttt{:31}, Landau at \texttt{:32} \\
+7 & \texttt{New/Endgame/PrimeError.lean:69} &
+\texttt{isPolar\_primeError} & Positivity via good twist \\
+8 & \texttt{Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147} &
+\texttt{zero\_density\_quadTwist} & \textbf{The zero-counting premise
+(Z)} \\
+9 & \texttt{Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193} &
+\texttt{exists\_entireL\_quadTwist\_ne\_zero} & Produces the good twist
+from \texttt{Z} \\
+10 & \texttt{Lib/Analytic/Landau/PolarLandau.lean:88} &
+\texttt{IsPolar.landau} & Positivity ⇒ zero-free half-plane \\
+11 & \texttt{New/Data/Magnitudes.lean:21} &
+\texttt{c\_ge\ :\ P.N\_0\ ≤\ P.c} & Threshold growth \\
+12 & \texttt{New/Data/AdmissibleData.lean:29} & \texttt{Data.scale} &
+\texttt{1e12·P.c\ ≤\ log\ log\ b} \\
+13 & \texttt{New/Data/DataExist.lean:51} &
+\texttt{log\ log\ b\ =\ ε\ log\ x} & Tower threshold \\
+14 & \texttt{New/Data/Different.lean:41} & \texttt{towerDeg} &
+Per-member tower \\
+15 & \texttt{Lib/Analytic/QuadraticTwist/ZeroSymmetry.lean:27} &
+\texttt{LFunction\_one\_sub\_eq\_zero} & The functional-equation
+bridge \\
+\end{longtable}
+}
+
+\section{Appendix B: How to reproduce the
+counts}\label{appendix-b-how-to-reproduce-the-counts}
+
+The development is at \texttt{github.com/lsernau/grh-lean}, commit
+\texttt{72fead10}. The compact edition is \texttt{grh-compact/src} (794
+\texttt{.lean} files, 112,827 lines, 7,093 theorems and lemmas). The
+closure figure is computed by resolving \texttt{import} edges from
+\texttt{New/Main.lean} and then, within the closure, resolving
+declaration references; the counts reported here (302 closure members,
+18 load-bearing, 10 zero-predicate, 4 zero-dependent, 43 direct
+zero-predicate, 33 positivity candidates, 0 zero-order) are reproducible
+with a small script. The statements quoted above are verbatim from the
+source.
+
+We did not run the Lean build. The machine-layer claims are those of the
+public verification pages; the architectural claims are ours.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  L. Sernau, \emph{grh-lean}, GitHub, commit \texttt{72fead10}, 2026.
+  \texttt{https://github.com/lsernau/grh-lean}.
+\item
+  A. V. Sutherland, \emph{Verification files for the shorter Lean proof
+  of RH and of GRH for Dirichlet L-functions}, 2026.
+  \texttt{https://math.mit.edu/\textasciitilde{}drew/shortgrh/}.
+\item
+  M. Rubinstein, \emph{Alpöge/Claude proof of the Generalized Riemann
+  Hypothesis}, 2026.
+  \texttt{https://www.math.uwaterloo.ca/\textasciitilde{}mrubinst/alpoge\_claude\_grh/}.
+\item
+  H. Davenport and H. Heilbronn, \emph{On the zeros of certain Dirichlet
+  series}, J. London Math. Soc. 11 (1936), 181--185.
+\item
+  A. Weil, \emph{Sur les formules explicites de la théorie des nombres
+  premiers}, Comm. Sém. Math. Univ. Lund (1952), 252--265.
+\item
+  M. Jutila, \emph{On the mean value of L(1/2, χ) for real characters},
+  Acta Arith. 27 (1975), 191--198.
+\item
+  Mathlib, \texttt{Mathlib/NumberTheory/LSeries/PrimesInAP.lean}, lemma
+  \texttt{not\_summable\_residueClass\_prime\_div}, commit
+  \texttt{56a00585}.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\emph{This note is a critique of the mathematical architecture of a
+formalized argument. It is not a refutation of the Riemann Hypothesis or
+of GRH, and it does not dispute the machine-level verification reported
+by the public pages cited above. Corrections are welcome; the author
+will issue a revised version if any of the five conditions in §8 is
+met.}
+
+\end{document}

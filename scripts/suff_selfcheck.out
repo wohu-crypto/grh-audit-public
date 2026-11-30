@@ -1,0 +1,36 @@
+<package>
+
+== 闭包（src/Main.lean 出发，仅统计 src 内可解析模块）==
+  模块数 794，外部/Mathlib 导入 1 个
+  闭包文件数 794，总行数 112827
+  theorem/lemma 数 7093；def/abbrev 数 2905
+  Pos 型定义（4）：['DirichletLZerosOnLine', 'PrimitiveDirichletLZerosOnLine', 'RiemannHypothesis', 'RiemannZetaZerosOnLine']
+  Pos 结论定理 6 条：
+    - src/Main.lean:4  riemannHypothesis
+    - src/Main.lean:6  riemannZeta_eq_zero_re
+    - src/Main.lean:10  LFunction_eq_zero_re
+    - src/Main.lean:12  LFunction_eq_zero_re_of_isPrimitive
+    - src/New/Main.lean:194  New.zeros_on_line
+    - src/New/Main.lean:200  New.zeta_zeros_on_line
+  其中前件（一层展开）含零点陈述者 2 条：
+    - src/New/Main.lean:194  New.zeros_on_line
+    - src/New/Main.lean:200  New.zeta_zeros_on_line
+  结论是零点陈述（含 entireL/LFunction/riemannZeta/阶）且非 Pos 的 theorem/lemma 11 条：
+    - src/Lib/Analytic/Landau/PolarLandau.lean:55  entireL_ne_zero
+    - src/Lib/Analytic/Landau/PolarLandau.lean:64  tendsto_sub_mul_logDeriv_entireL
+    - src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:25  three_lines_bound_of_LFunction_eq_zero
+    - src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147  zero_density_quadTwist
+    - src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193  exists_entireL_quadTwist_ne_zero
+    - src/Lib/Cyclotomic/Voronoi/StickelbergerInteger.lean:43  LFunction_neg_nat_eq_zero_iff
+    - src/Lib/General/NumberTheory/ZeroSymmetry.lean:27  LFunction_one_sub_eq_zero
+    - src/Main.lean:8  LFunction_ne_zero_of_half_lt_re
+    - src/New/Endgame/OneSidedCriterion.lean:28  entireL_ne_zero_of_primeError_le
+    - src/New/Endgame/PrimeError.lean:69  isPolar_primeError
+    - src/New/Main.lean:174  New.grh
+
+== STATS closure_files=794 closure_lines=112827 theorem_lemma=7093 pos_defs=4 pos_theorems=6 pos_with_zero_hyp=2 zero_concl_nonpos=11
+
+== 档案: 163 行，§1–§7 标题 7 个，src 引用 37 处（均已查存在性/非空）
+
+== 锚点 48 条，失败 0 条
+== 自检通过：锚点、统计、结构一致。

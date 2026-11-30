@@ -1,0 +1,70 @@
+<package>
+== §0 环境 ==
+pwd        = <package>
+src        = grh-compact/src
+src exists = True
+lean files = 794
+git repo   = False
+lake dir   = False
+
+== §1 源码断言（文件:行:片段） ==
+checks = 72, passed = 72, failed = 0
+
+== §2 文件行数（表 6-1） ==
+New/Main.lean                                          204
+Statements.lean                                         16
+Main.lean                                               13
+New/Data/AdmissibleData.lean                           151
+New/Data/DataExist.lean                                108
+New/Data/Different.lean                                366
+New/Data/Magnitudes.lean                               213
+New/Endgame/OneSidedCriterion.lean                      99
+New/Endgame/PrimeError.lean                            111
+Lib/Analytic/Landau/PolarLandau.lean                   136
+Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean         206
+Lib/General/NumberTheory/QuadField.lean                139
+TOTAL                                                 1762
+
+== §3 符号出现次数（表 6-3） ==
+DirichletLNonvanishingRightOfHalf              5
+New\.grh                                       4
+eventually_primeError_le_rpow                  5
+exists_data                                    5
+zero_density_quadTwist                         2
+exists_entireL_quadTwist_ne_zero               2
+\.landau\b                                     2
+1e12                                           3
+18480                                          5
+NeZero N                                      64
+NeZero N (Statements.lean only)                3
+NeZero N (New/Main.lean only)                  0
+
+== §4 分离笔记 C2：素数↔零点联立 grep（表 6-4） ==
+pattern = sum_rho|zero_sum|ExplicitFormula|RiemannWeil|explicit_formula
+files   = 794
+hits    = 0  (exit_code_analogue = 1)
+
+== §5 阈值表（表 6-2）：log x ≥ 1e12·18480q/ε = 9.4248e17·q/δ，δ=Reρ−1/2 ==
+q	ε=1/102 时 log x 下界		δ=1/2 时 log x 下界
+1	1.884960e+18			1.884960e+18
+2	3.769920e+18			3.769920e+18
+10	1.884960e+19			1.884960e+19
+100	1.884960e+20			1.884960e+20
+1000	1.884960e+21			1.884960e+21
+1000000	1.884960e+24			1.884960e+24
+1000000000	1.884960e+27			1.884960e+27
+δ → 0（Reρ → 1/2+）时下界 → ∞；故 sup_q sup_δ = ∞。
+
+== §6 逐成员代数自检 ==
+q=1..1000: (9240q-1)^2 mod 18480q == 1 且 gcd == 1 的反例数 = 0
+ε 上确界（数值网格）= 0.0098039216 < 1/100 = 0.01  ->  PASS
+1/2 < β < Reρ 在网格 Reρ ∈ (1/2, 11] 上无例外 -> PASS
+18480 = 2^4·3·5·7·11；N₀/2 − 1 = 9240q − 1；18480 | N₀（Different.lean:25）
+
+== §7 交付物自检 ==
+GRH.md lines = 276 (>= 80: True)
+GRH.md sha256 = 0820e5911cd7ebb69004e6f3695ab9c107e806f6aaf4bd6c9c90d34f996de191
+
+== 汇总 ==
+assertions 72/72; zero-grep hits 0; alg counterexamples 0; GRH.md>=80 True
+RESULT: PASS
